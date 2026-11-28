@@ -68,8 +68,18 @@ updated: November 2026
 ### Creative Director · [The Silent Sexism Project](https://thesilentsexismproject.wordpress.com/)
 *January 2021 to present*
 
-### Teaching aid · [Umeed Asha Kiran](https://www.umeedkiran.in/), Bangalore
+### Pro bono paralegal · Family courts, Gujarat High Court
+*2024, two months*
+
+### Volunteer · [The Cyber Blog India](https://cyberblogindia.in/)
+*2023*
+
+- Ran cybercrime sessions for the queer community and helped with content takedown.
+
+### Dance teacher · [Umeed Asha Kiran](https://www.umeedkiran.in/), Bangalore
 *October to November 2019* · a school for children with special needs from underprivileged families.
+
+- Taught dance; the children placed in a statewide competition.
 
 ## Opinion writing
 
@@ -137,5 +147,9 @@ updated: November 2026
 ## Positions of responsibility
 
 - Editor, [Christ University Law Journal](https://journals.christuniversity.in/index.php/culj/index), 2021 to 2022.
-- Founder & Convenor, [Law & Technology Committee](https://ltcslcu.com/), Christ University, 2022 to 2023.
+- Co-founder & Convenor, [Law & Technology Committee](https://ltcslcu.com/), Christ University, 2022 to 2023. Proposed it in third year and built it from scratch with a 25+ student team and a newsletter, *Gizmo*.
 - Editor, [The Cyber Blog India](https://cyberblogindia.in/), 2021 to 2023.
+
+## Languages
+
+English, Hindi and Punjabi; basic Kannada.
