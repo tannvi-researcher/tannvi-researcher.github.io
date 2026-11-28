@@ -1032,7 +1032,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 
 /* ---------- homepage: how I got here + bookshelf ---------- */
 .about-lead strong { font-weight: 500; color: var(--rose); }
-.story-body p { max-width: 62ch; margin: 0 0 1.1em; line-height: 1.7; }
+.story-body { font-size: var(--t-text, 1.15rem); line-height: 1.65; }
+.story-body p { max-width: 62ch; margin: 0 0 1em; font-size: var(--t-text, 1.15rem); line-height: 1.65; }
 
 .shelf-row { margin: 0 0 34px; }
 .shelf-row h3 { font-weight: 400; font-style: italic; font-size: 1.15rem; color: var(--mute); margin: 0 0 14px; }
