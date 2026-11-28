@@ -1067,3 +1067,32 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .shelf-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .5); color: var(--rose); cursor: pointer; font: inherit; line-height: 1; }
 .shelf-nav button:hover { background: var(--rose); color: #f6eee4; }
 @media (max-width: 640px) { .shelf-book { flex-basis: 104px; } .shelf-nav { display: none; } }
+
+/* nothing may push the page sideways (phones would zoom out or let it pan) */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* ---------- homepage: one rhythm for every section (Nov 2026) ---------- */
+/* Now: plain text like the other sections, the live dot sits in the margin */
+.home .home-sections .now-card { max-width: 68ch; border: 0; border-radius: 0; background: none; padding: 0; }
+.home .home-sections .now-card .pulse { left: -20px; top: .62em; width: 8px; height: 8px; }
+/* Before this: same spacing between items as between paragraphs */
+.home .home-sections .timeline li { padding: 9px 0; }
+.home .home-sections .timeline li::before { top: 21px; }
+/* last section: no extra gap above the footer */
+.home main .home-sections > section.home-sec:last-child { padding-bottom: 0 !important; }
+.home main { padding-bottom: 0; }
+/* tile labels readable on light artwork too */
+.tile-kind { background: rgba(20, 12, 13, .42); padding: 3px 8px 3px 7px; border-radius: 999px; color: rgba(243, 236, 225, .9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (max-width: 560px) {
+  /* menu on one row */
+  .topbar nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .topbar nav a { font-size: .6rem; letter-spacing: .08em; }
+  /* tagline without a lonely last word */
+  .home .kicker { letter-spacing: .18em; }
+  /* the live dot moves inside on phones, where there is no margin */
+  .home .home-sections .now-card { padding-left: 18px; }
+  .home .home-sections .now-card .pulse { left: 0; }
+  .footer-links { font-size: .95rem; gap: 8px; }
+}
+.op-tile-date { background: rgba(20, 12, 13, .42); padding: 3px 8px; border-radius: 999px; color: rgba(243, 236, 225, .9); }
