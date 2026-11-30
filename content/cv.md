@@ -92,6 +92,13 @@ updated: November 2026
 - [UPI Goes Global: The Regulatory Reckoning Ahead](https://corporate.cyrilamarchandblogs.com/2026/05/upi-goes-global-the-regulatory-reckoning-ahead/), co-authored, Cyril Amarchand Mangaldas blog, May 2026.
 - [Your GCC may comply with India's new data law, but does your headquarters?](https://www.cnbctv18.com/legal/dpdpa-personal-data-protection-india-new-law-compliance-gccs-multinational-companies-views-19914155.htm), co-authored, CNBC-TV18.
 - [Admission enquiry to everyday classroom data: impact of the new data protection law on the education sector](https://www.ndtvprofit.com/india/admission-enquiry-to-everyday-classroom-data-impact-of-indias-new-data-protection-law-on-the-education-sector-11135692), co-authored, NDTV Profit.
+- Writer, *Metacept* (the site is now offline, so these link to archived copies).
+  - Articles:
+    - [Government's Demand for Traceability vis-à-vis WhatsApp's Encryption: Could They Co-exist?](https://web.archive.org/web/20221129070102/https://metacept.com/governments-demand-for-traceability-vis-a-vis-whatsapps-encryption-could-they-co-exist/), May 2021
+    - [Challenges in the Implementation of Facial Recognition Technology](https://web.archive.org/web/20221129084320/https://metacept.com/challenges-in-implementation-of-facial-recognition-technology/)
+    - [Copyright on Emotions: The Tale of Holmes](https://web.archive.org/web/20221127110258/https://metacept.com/copyright-on-emotions-the-tale-of-holmes/)
+    - [Cybersecurity in India: From Attacks on Infrastructure to PANTS Rules](https://web.archive.org/web/20221129070522/https://metacept.com/cybersecurity-in-india-from-attacks-on-infrastructure-to-pants-rules/)
+    - [An Umbrella Rule to Blocking Content: Is It Time to Overhaul Section 69A?](https://web.archive.org/web/20221003114647/https://metacept.com/an-umbrella-rule-to-blocking-content-is-it-time-to-overhaul-section-69a/)
 - Editor and writer, [The Cyber Blog India](https://cyberblogindia.in/), September 2021 to February 2023.
   - Articles:
     - [Android Power and Abuse of Dominance: Google and Self-preferencing](https://cyberblogindia.in/android-power-and-abuse-of-dominance-google-and-self-preferencing/)
@@ -121,7 +128,6 @@ updated: November 2026
 - [The challenge of gender stereotyping in Indian courts](https://www.tandfonline.com/doi/full/10.1080/23311886.2022.2116815), co-authored, *Cogent Social Sciences*, Vol. 8, Issue 1 (Taylor & Francis), 2022.
 - Research assistant, [*Artificial Intelligence and Law: Challenges Demystified*](https://www.amazon.in/Artificial-Intelligence-Law-Challenges-Demystified/dp/9393850097) by Rodney D. Ryder and Nikhil Naren, Law & Justice Publishing, 2022.
 - Data Advantage and Abuse of Dominance: Why does the CCI need to intervene in the WhatsApp Privacy Policy case?, co-authored, *Taxmann*, [2021] 124 (Article) 475.
-- Government's demand for traceability vis-à-vis WhatsApp's encryption: could they co-exist?, *Metacept*, May 2021.
 - [Integrating plight of sufferers with global standards of compensation for medical inaccuracies](https://works.hcommons.org/records/s3wck-0fn04), *Indian Journal of Law and Legal Research*, Vol. 3, Issue 1, November 2021.
 - Paper presented: Gender justice through literary imagination and judicial reasoning, International Conference on Literature Epitomising Society and Justice (with Lomonosov Moscow State University's Law Faculty).
 
