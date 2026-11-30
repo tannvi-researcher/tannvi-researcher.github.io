@@ -68,8 +68,10 @@ updated: November 2026
 ### Creative Director · [The Silent Sexism Project](https://thesilentsexismproject.wordpress.com/)
 *January 2021 to present*
 
-### Pro bono paralegal · Family courts, Gujarat High Court
-*2024, two months*
+### Pro bono paralegal · Advocate Alpa A. Prajapati, Gujarat High Court
+*January to March 2024*
+
+- Handled civil, criminal, family and property matters, including drafting petitions and applications, and researching case law for hearings.
 
 ### Volunteer · [The Cyber Blog India](https://cyberblogindia.in/)
 *2023*
