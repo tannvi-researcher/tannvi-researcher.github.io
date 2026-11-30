@@ -85,20 +85,16 @@ updated: November 2026
 
 ## Opinion writing
 
-- [Everyone Is a Bystander Now](/soapbox/everyone-is-a-bystander-now/), on this site, August 2026.
-- [Is Persuasion a Dark Pattern, or Just Marketing?](/soapbox/is-persuasion-a-dark-pattern-or-just-marketing/), on this site, August 2026.
 - [The Delhi High Court ruling is unlikely to be the last word on intellectual property used for AI training](https://www.livemint.com/opinion/online-views/ani-vs-openai-delhi-high-court-ruling-intellectual-property-ai-training-copyright-11785477510864.html), Mint, July 2026.
 - [Indiamart vs OpenAI case: India's IT intermediary framework must adapt to the age of AI](https://www.livemint.com/opinion/online-views/indiamart-vs-openai-case-india-it-intermediary-framework-ai-artificial-intelligence-legal-liability-11782278472970.html), Mint, June 2026.
 - [UPI Goes Global: The Regulatory Reckoning Ahead](https://corporate.cyrilamarchandblogs.com/2026/05/upi-goes-global-the-regulatory-reckoning-ahead/), co-authored, Cyril Amarchand Mangaldas blog, May 2026.
 - [Your GCC may comply with India's new data law, but does your headquarters?](https://www.cnbctv18.com/legal/dpdpa-personal-data-protection-india-new-law-compliance-gccs-multinational-companies-views-19914155.htm), co-authored, CNBC-TV18.
 - [Admission enquiry to everyday classroom data: impact of the new data protection law on the education sector](https://www.ndtvprofit.com/india/admission-enquiry-to-everyday-classroom-data-impact-of-indias-new-data-protection-law-on-the-education-sector-11135692), co-authored, NDTV Profit.
-- Writer, *Metacept* (the site is now offline, so these link to archived copies).
-  - Articles:
-    - [Government's Demand for Traceability vis-à-vis WhatsApp's Encryption: Could They Co-exist?](https://web.archive.org/web/20221129070102/https://metacept.com/governments-demand-for-traceability-vis-a-vis-whatsapps-encryption-could-they-co-exist/), May 2021
-    - [Challenges in the Implementation of Facial Recognition Technology](https://web.archive.org/web/20221129084320/https://metacept.com/challenges-in-implementation-of-facial-recognition-technology/)
-    - [Copyright on Emotions: The Tale of Holmes](https://web.archive.org/web/20221127110258/https://metacept.com/copyright-on-emotions-the-tale-of-holmes/)
-    - [Cybersecurity in India: From Attacks on Infrastructure to PANTS Rules](https://web.archive.org/web/20221129070522/https://metacept.com/cybersecurity-in-india-from-attacks-on-infrastructure-to-pants-rules/)
-    - [An Umbrella Rule to Blocking Content: Is It Time to Overhaul Section 69A?](https://web.archive.org/web/20221003114647/https://metacept.com/an-umbrella-rule-to-blocking-content-is-it-time-to-overhaul-section-69a/)
+- [Government's Demand for Traceability vis-à-vis WhatsApp's Encryption: Could They Co-exist?](https://web.archive.org/web/20221129070102/https://metacept.com/governments-demand-for-traceability-vis-a-vis-whatsapps-encryption-could-they-co-exist/), Metacept (archived copy), May 2021.
+- [Challenges in the Implementation of Facial Recognition Technology](https://web.archive.org/web/20221129084320/https://metacept.com/challenges-in-implementation-of-facial-recognition-technology/), Metacept (archived copy).
+- [Copyright on Emotions: The Tale of Holmes](https://web.archive.org/web/20221127110258/https://metacept.com/copyright-on-emotions-the-tale-of-holmes/), Metacept (archived copy).
+- [Cybersecurity in India: From Attacks on Infrastructure to PANTS Rules](https://web.archive.org/web/20221129070522/https://metacept.com/cybersecurity-in-india-from-attacks-on-infrastructure-to-pants-rules/), Metacept (archived copy).
+- [An Umbrella Rule to Blocking Content: Is It Time to Overhaul Section 69A?](https://web.archive.org/web/20221003114647/https://metacept.com/an-umbrella-rule-to-blocking-content-is-it-time-to-overhaul-section-69a/), Metacept (archived copy).
 - Editor and writer, [The Cyber Blog India](https://cyberblogindia.in/), September 2021 to February 2023.
   - Articles:
     - [Android Power and Abuse of Dominance: Google and Self-preferencing](https://cyberblogindia.in/android-power-and-abuse-of-dominance-google-and-self-preferencing/)
