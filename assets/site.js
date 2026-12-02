@@ -400,6 +400,7 @@
 (function () {
   if (!document.body.classList.contains('cv-page')) return;
   document.querySelectorAll('.cv-sections ul').forEach(function (ul) {
+    if (ul.closest('#opinion-writing')) return;
     var items = Array.prototype.filter.call(ul.children, function (li) { return li.tagName === 'LI'; });
     var keep = ul.parentElement.closest('li') ? 3 : 6;
     if (items.length <= keep + 1) return;
