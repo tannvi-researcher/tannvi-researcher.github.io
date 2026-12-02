@@ -1096,3 +1096,24 @@ html { overflow-x: hidden; }
   .footer-links { font-size: .95rem; gap: 8px; }
 }
 .op-tile-date { background: rgba(20, 12, 13, .42); padding: 3px 8px; border-radius: 999px; color: rgba(243, 236, 225, .9); }
+
+/* ---------- homepage: cleaner, calmer (after steadrise.org, Dec 2026) ---------- */
+/* fewer textures: no grain, no city maps behind the reading column */
+.home .grain { display: none; }
+.home main .city { display: none; }
+/* headings upright and quiet, more air around each section, no rules between them */
+.home .home-h { font-style: normal; font-size: clamp(2rem, 3.4vw, 2.75rem); letter-spacing: -.02em; line-height: 1.08; margin: 0 0 28px; }
+.home .home-h .n { font-size: .72rem; letter-spacing: .12em; transform: translateY(-.9em); }
+.home main .home-sections > section.home-sec { border-bottom: 0 !important; margin: 0 0 40px !important; padding: 0 0 56px !important; }
+/* body text a touch softer, like ink on paper rather than black on white */
+.home .home-sections p, .home .home-sections li { color: rgba(31, 21, 23, .8); }
+.home .home-sections strong { color: var(--bone); }
+/* Before this: a plain list with hairlines, no dots or numerals */
+.home .home-sections .timeline { border-left: 0; border-top: 1px solid var(--line); }
+.home .home-sections .timeline li { grid-template-columns: 1fr; padding: 16px 0 !important; border-bottom: 1px solid var(--line); }
+.home .home-sections .timeline li::before, .home .home-sections .timeline .numeral { display: none; }
+.home .home-sections .timeline li:hover { background: none; }
+/* Lately links as soft pill buttons */
+.home .lately-more { gap: 10px; margin-top: 22px; }
+.home .lately-more .text-link { display: inline-flex; align-items: center; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .95rem; transition: background .2s, border-color .2s; }
+.home .lately-more .text-link:hover { background: rgba(155, 28, 44, .07); border-color: rgba(155, 28, 44, .35); }
