@@ -7,15 +7,13 @@ intro: My interests sit at the intersection of artificial intelligence, law, tec
 
 ## How I got here
 
-When I was 14, a boy at school threatened to post a morphed picture of me online: my face, someone else’s body. By the time I found out, printed copies had already reached the boys’ washroom. I kept his letter, walked into the principal’s office, and asked for something to be done. He got a warning. The pictures came down. That was the solution on offer.
-
-I still don’t know whether every copy did. The picture was crude, and it wouldn’t have fooled anyone. Today, a convincing one would take a phone and a few seconds.
+At 14, a boy from my school threatened to release a morphed nude picture of me, my face on someone else’s body. I complained to the principal, and the boy got a warning.
 
 That picture is a large part of why I chose law.
 
-In law school I spent months with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/). The first thing our senior taught us was never to promise a client full removal. The law could offer something partial, and only after the damage was done.
+In law school I spent months with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/). The first thing our senior taught us was never to promise a client full removal. So even I can’t be fully sure whether my picture ever made it to the internet (trust me, I tried to find it).
 
-So my question slowly changed. It stopped being only about punishing the person who makes the picture, and became about who controls how information is accessed and shared in the first place. I’ve been following that question ever since, from data protection law at a firm to responsible AI research today.
+The picture was pathetically edited and wouldn’t have fooled anyone, but I still can’t explain the shame and embarrassment I felt. Today, a convincing one would take a phone and a few seconds, and could be made by a stranger.
 
 ## Now
 
