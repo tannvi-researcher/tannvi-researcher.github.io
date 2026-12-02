@@ -129,9 +129,6 @@ updated: November 2026
 
 ## Education
 
-### Advocate · Karnataka State Bar Council
-*August 2024 onwards*
-
 ### [School of Law, CHRIST University](https://christuniversity.in/departments/main-campus/school-of-law/school-of-law), Bengaluru
 *2019 to 2024*
 
@@ -142,6 +139,11 @@ updated: November 2026
 
 ### [CS50: Introduction to Computer Science](https://harvardonline.harvard.edu/course/cs50-introduction-computer-science) · Harvard (edX)
 *2022*
+
+## Licenses
+
+### Advocate · Karnataka State Bar Council
+*August 2024 onwards*
 
 ## Moots & awards
 
