@@ -7,15 +7,15 @@ intro: My interests sit at the intersection of artificial intelligence, law, tec
 
 ## How I got here
 
-At 13, I read BR Ambedkar’s words, “Democracy in India is only a top-dressing on an Indian soil, which is essentially undemocratic,” and legally removed my surname. I had felt that box in my own name. I soon realised that the box I was trying to disown was one I was born inside.
+When I was 14, a boy at school threatened to post a morphed picture of me online: my face, someone else’s body. By the time I found out, printed copies had already reached the boys’ washroom. I kept his letter, walked into the principal’s office, and asked for something to be done. He got a warning. The pictures came down. That was the solution on offer.
 
-At 14, a boy from my school threatened to release a morphed picture of me, my face on someone else’s body. I complained to the principal, and the boy got a warning. That was the system: it could neither explain my shame at an edited picture that would fool no one, nor get the pictures down. Today a real-looking picture would take seconds.
+I still don’t know whether every copy did. The picture was crude, and it wouldn’t have fooled anyone. Today, a convincing one would take a phone and a few seconds.
 
-In law school I volunteered with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/), where we were told never to promise a client 100% removal. I still wonder if my picture ever made it online. I also wonder about the person who never knew their picture was taken, or that it exists, because a stranger took it in a cafe one day.
+That picture is a large part of why I chose law.
 
-I went into corporate law at Cyril Amarchand Mangaldas, thinking the best way to regulate tech and protect data was to work with the private actors. I made data protection questionnaires easy enough to keep a governance board interested, and turnaround moved from six months to one or two. But the law assumes data sits in an Excel sheet and goes with one delete row, when engineers are still figuring out machine unlearning. My biggest realisation was that I had made a rule easier to follow without being able to say whether it deserved to be followed.
+In law school I spent months with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/). The first thing our senior taught us was never to promise a client full removal. The law could offer something partial, and only after the damage was done.
 
-That is why I moved to CeRAI at IIT Madras, where I am mapping where privacy belongs at each stage of the AI lifecycle. The question I keep coming back to is how a rule applies: on whom, why, what it resolves, and who is blamed.
+So my question slowly changed. It stopped being only about punishing the person who makes the picture, and became about who controls how information is accessed and shared in the first place. I’ve been following that question ever since, from data protection law at a firm to responsible AI research today.
 
 ## Now
 
