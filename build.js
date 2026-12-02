@@ -440,11 +440,13 @@ ${shelf.length ? `<section class="shelf reveal">
 <script type="application/json" id="pieces-data">${piecesData(link)}</script>`;
   // numbered contents beside the sections, like the CV
   let n = 0; const idx = [];
-  const sectioned = html.replace(/<section class="([^"]*)"( id="[^"]*")?>\s*<div class="section-label"><span>([^<]+)<\/span><\/div>/g, (m, cls, idAttr, label) => {
+  let sectioned = html.replace(/<section class="([^"]*)"( id="[^"]*")?>\s*<div class="section-label"><span>([^<]+)<\/span><\/div>/g, (m, cls, idAttr, label) => {
     n++; const id = slugify(label); idx.push([id, label, n]);
     return `<section class="${cls} cv-sec home-sec" id="${id}">\n  <h2 class="home-h"><span class="n">${String(n).padStart(2, '0')}</span>${label}</h2>`;
   });
   const nav = `<nav class="cv-index home-index" aria-label="On this page"><ol>${idx.map(([id, label, k]) => `<li><a href="#${id}"><span class="n">${String(k).padStart(2, '0')}</span>${label}</a></li>`).join('')}</ol></nav>`;
+  const orbit = fs.existsSync(path.join(ROOT, 'content/partials/orbit.svg')) ? read('content/partials/orbit.svg') : '';
+  sectioned = sectioned.replace(/(<section class="now[^"]*"[^>]*>[\s\S]*?)(<\/section>)/, `$1  ${orbit}\n$2`);
   const withNav = sectioned.replace(/(<div class="cities">[\s\S]*?<\/figure>\s*<figure[\s\S]*?<\/figure>)/, `$1\n<div class="cv-layout home-layout">\n${nav}\n<div class="cv-sections home-sections">`).replace(/\n<\/div>\n<\/main>/, '\n</div>\n</div>\n</div>\n</main>');
   write('index.html', layout({ title: `${about.data.name}`, depth: 0, body: withNav, bodyClass: 'home', active: 'About' }));
 }
@@ -696,6 +698,17 @@ articles.forEach(a => {
 });
 
 // Career and Research: content/<name>.md, front matter + "## " sections
+// CV: each role becomes a row with its dates in a narrow left column
+function cvEntries(b) {
+  const chunks = b.split(/(?=<h3>)/);
+  return chunks.map(c => {
+    if (!c.startsWith('<h3>')) return c;
+    const m = c.match(/^(<h3>[\s\S]*?<\/h3>)\s*<p><em>([\s\S]*?)<\/em>([\s\S]*?)<\/p>([\s\S]*)$/);
+    if (!m) return `<div class="cv-entry"><p class="cv-date"></p><div class="cv-main">${c}</div></div>`;
+    const [, h3, date, extra, rest] = m;
+    return `<div class="cv-entry"><p class="cv-date">${date}</p><div class="cv-main">${h3}${extra.trim() ? `<p class="cv-note">${extra.replace(/^\s*·\s*/, '')}</p>` : ''}${rest}</div></div>`;
+  }).join('');
+}
 for (const name of ['cv']) {
   const f = 'content/' + name + '.md';
   if (!fs.existsSync(path.join(ROOT, f))) continue;
@@ -719,7 +732,7 @@ ${data.city ? cityFig(data.city, 'city-head', link) : ''}
   <h1>${esc(data.title)}</h1>
   ${data.updated ? `<p class="cv-updated">Updated ${esc(data.updated)}</p>` : ''}
   ${data.city ? cityLabel(data.city) : ''}
-  <a class="cv-scroll" href="#${slugify(secs[0] ? secs[0][0].replace(/<[^>]+>/g, '') : '')}">scroll down <span aria-hidden="true">↓</span></a>
+  <button type="button" class="cv-print" onclick="window.print()">Save as PDF <span aria-hidden="true">↓</span></button>
 </section>
 <div class="cv-layout">
   <nav class="cv-index" aria-label="On this page">
@@ -728,7 +741,7 @@ ${data.city ? cityFig(data.city, 'city-head', link) : ''}
   <div class="cv-sections">
 ${secs.map(([h, b], i) => `  <section class="cv-sec" id="${slugify(h.replace(/<[^>]+>/g, ''))}">
     <h2><span class="n">${String(i + 1).padStart(2, '0')}</span>${h}</h2>
-    <div class="profile-body">${b}</div>
+    <div class="profile-body">${cvEntries(b)}</div>
   </section>`).join('\n')}
   </div>
 </div>

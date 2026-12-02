@@ -395,3 +395,30 @@
     b[1].addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' }); });
   });
 })();
+
+// CV: long lists show the first few items, with a button for the rest
+(function () {
+  if (!document.body.classList.contains('cv-page')) return;
+  document.querySelectorAll('.cv-sections ul').forEach(function (ul) {
+    var items = Array.prototype.filter.call(ul.children, function (li) { return li.tagName === 'LI'; });
+    var keep = ul.parentElement.closest('li') ? 3 : 6;
+    if (items.length <= keep + 1) return;
+    items.slice(keep).forEach(function (li) { li.classList.add('cv-more'); });
+    ul.classList.add('cv-folded');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'cv-toggle';
+    var label = function () { return ul.classList.contains('cv-folded') ? 'Show ' + (items.length - keep) + ' more' : 'Show fewer'; };
+    b.textContent = label(); b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () {
+      ul.classList.toggle('cv-folded');
+      b.textContent = label(); b.setAttribute('aria-expanded', String(!ul.classList.contains('cv-folded')));
+    });
+    ul.after(b);
+  });
+})();
+
+// pause SVG line-art motion for people who prefer less movement
+(function () {
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.querySelectorAll('svg.orbit').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+})();

@@ -1,0 +1,23 @@
+<svg class="orbit" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e7a393" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e7a393" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="160" cy="160" r="70" fill="url(#orbGlow)"><animate attributeName="r" values="62;76;62" dur="9s" repeatCount="indefinite"/></circle>
+  <g fill="none" stroke="#8a1f31" stroke-width="1" stroke-linecap="round">
+    <ellipse id="orbA" cx="160" cy="160" rx="140" ry="54" stroke-dasharray="2 5" opacity=".75"/>
+    <ellipse id="orbB" cx="160" cy="160" rx="54" ry="140" stroke-dasharray="2 5" opacity=".75"/>
+    <g class="orbit-spin">
+      <ellipse cx="160" cy="160" rx="120" ry="120" opacity=".5"/>
+      <ellipse cx="160" cy="160" rx="120" ry="44" opacity=".5" transform="rotate(32 160 160)"/>
+    </g>
+    <line x1="160" y1="8" x2="160" y2="312" opacity=".3"/>
+  </g>
+  <rect x="273" y="131" width="7" height="7" fill="none" stroke="#8a1f31" opacity=".6" transform="rotate(45 276 134)"/>
+  <rect x="44" y="190" width="6" height="6" fill="#d9a9b4" opacity=".9"/>
+  <circle r="4.5" fill="#8a1f31"><animateMotion dur="26s" repeatCount="indefinite" path="M20,160 a140,54 0 1,0 280,0 a140,54 0 1,0 -280,0"/></circle>
+  <circle r="3.5" fill="#b4402b" opacity=".8"><animateMotion dur="34s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M160,20 a54,140 0 1,0 0,280 a54,140 0 1,0 0,-280"/></circle>
+  <circle r="9" fill="#e9d7b8" stroke="#8a1f31" stroke-width="1" opacity=".9"><animateMotion dur="44s" repeatCount="indefinite" begin="-12s" path="M20,160 a140,54 0 1,0 280,0 a140,54 0 1,0 -280,0"/></circle>
+</svg>
