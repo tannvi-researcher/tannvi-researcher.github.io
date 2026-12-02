@@ -1184,3 +1184,8 @@ html { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .orbit-spin, .home main .home-sections > section.home-sec::after { animation: none; }
 }
+/* Before this: numbered 1, 2, 3 */
+.home .home-sections .timeline { counter-reset: tl; }
+.home .home-sections .timeline li { counter-increment: tl; grid-template-columns: 2rem 1fr !important; }
+.home .home-sections .timeline .numeral { display: block !important; font-size: 0; text-align: left; padding: 0; font-style: normal; }
+.home .home-sections .timeline .numeral::before { content: counter(tl) "."; font-size: var(--t-text, 1.15rem); color: var(--rose); }

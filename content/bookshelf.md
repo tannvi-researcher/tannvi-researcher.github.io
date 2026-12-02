@@ -3,7 +3,6 @@
 - Normal People | Sally Rooney | 9781984822185
 - Days at the Morisaki Bookshop | Satoshi Yagisawa | 9780063278677
 - The Meursault Investigation | Kamel Daoud | 9781590517512
-- Mostly Harmless | Douglas Adams | 9780345418777
 - The Alignment Problem | Brian Christian | 9780393635829
 
 # On justice and power
