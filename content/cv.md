@@ -129,6 +129,8 @@ updated: November 2026
 
 ## Education
 
+### Advocate · Karnataka State Bar Council
+
 ### [School of Law, CHRIST University](https://christuniversity.in/departments/main-campus/school-of-law/school-of-law), Bengaluru
 *2019 to 2024*
 
@@ -154,6 +156,14 @@ updated: November 2026
 - Co-founder & Convenor, [Law & Technology Committee](https://ltcslcu.com/), Christ University, 2022 to 2023. Proposed it in third year and built it from scratch with a 25+ student team and a newsletter, *Gizmo*.
 - Editor, [The Cyber Blog India](https://cyberblogindia.in/), 2021 to 2023.
 
-## Languages
+## Languages & skills
 
-English, Hindi and Punjabi; basic Kannada.
+**Languages**
+
+- English, Hindi and Punjabi
+- Basic: Kannada
+- Currently learning: Welsh (on Duolingo)
+
+**Other skills**
+
+- Basic Python
