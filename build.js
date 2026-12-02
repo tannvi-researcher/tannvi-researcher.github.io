@@ -3,6 +3,7 @@
 // (If you ever want to run it on your own computer: `npm install` once, then `npm run build`.)
 
 const fs = require('fs');
+const ASSET_V = require('crypto').createHash('md5').update(require('fs').readFileSync(__dirname + '/assets/style.css')).update(require('fs').readFileSync(__dirname + '/assets/site.js')).digest('hex').slice(0, 8);
 const path = require('path');
 const { marked } = require('marked');
 
@@ -245,7 +246,7 @@ ${body}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${link('assets/style.css')}">
+<link rel="stylesheet" href="${link('assets/style.css')}?v=${ASSET_V}">
 </head>
 <body class="${bodyClass}" id="top">
 <div class="grain" aria-hidden="true"></div>
@@ -270,7 +271,7 @@ ${body}
   </div>
 </footer>
 <script src="${link('assets/art.js')}"></script>
-<script src="${link('assets/site.js')}"></script>
+<script src="${link('assets/site.js')}?v=${ASSET_V}"></script>
 </body>
 </html>`;
 }
