@@ -11,9 +11,11 @@ At 14, a boy from my school threatened to release a morphed nude picture of me, 
 
 That picture is a large part of why I chose law.
 
-In law school I spent months with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/). The first thing our senior taught us was never to promise a client full removal. So even I can’t be fully sure whether my picture ever made it to the internet (trust me, I tried to find it).
+In law school I spent months with a small team that got [non-consensual images](https://cyberblogindia.in/get-revenge-porn-videos-removed/) [taken down online](https://cyberblogindia.in/removal-of-nude-photos-from-google-search-results/). The first thing our senior taught us was never to promise a client full removal. So even now, I’m not fully sure whether my picture ever made it online (trust me, I tried to find it).
 
-The picture was pathetically edited and wouldn’t have fooled anyone, but I still can’t explain the shame and embarrassment I felt. Today, a convincing one would take a phone and a few seconds, and could be made by a stranger.
+The picture was pathetically edited and wouldn’t have fooled anyone, yet I still can’t explain the shame and embarrassment it left me with. Today, a convincing one would take a phone and a few seconds, and could be made by a stranger.
+
+So over time, the question I wanted to answer became less about punishing the person who makes the picture, and more about who controls how information is accessed and shared in the first place. I’ve been following that question ever since, from data protection law at a firm to responsible AI research today.
 
 ## Now
 
