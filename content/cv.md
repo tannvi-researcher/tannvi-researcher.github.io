@@ -130,6 +130,7 @@ updated: November 2026
 ## Education
 
 ### Advocate · Karnataka State Bar Council
+*August 2024 onwards*
 
 ### [School of Law, CHRIST University](https://christuniversity.in/departments/main-campus/school-of-law/school-of-law), Bengaluru
 *2019 to 2024*
@@ -167,3 +168,6 @@ updated: November 2026
 **Other skills**
 
 - Basic Python
+- AI-assisted web development
+- Legal AI tools
+- Prompt engineering
