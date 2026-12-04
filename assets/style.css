@@ -1189,3 +1189,12 @@ html { overflow-x: hidden; }
 .home .home-sections .timeline li { counter-increment: tl; grid-template-columns: 2rem 1fr !important; }
 .home .home-sections .timeline .numeral { display: block !important; font-size: 0; text-align: left; padding: 0; font-style: normal; }
 .home .home-sections .timeline .numeral::before { content: counter(tl) "."; font-size: var(--t-text, 1.15rem); color: var(--rose); }
+
+/* bookshelf: every shelf in one long scrolling row, shelf names as small labels */
+.shelf-one .shelf-books { scroll-snap-type: x proximity; gap: 0; }
+.shelf-group { flex: 0 0 auto; display: flex; flex-direction: column; padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+.shelf-group:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.sg-label { margin: 0 0 12px !important; font-style: italic; font-size: 1rem !important; color: var(--mute) !important; white-space: nowrap; }
+.sg-books { display: flex; gap: 16px; }
+@media (max-width: 640px) { .shelf-group { padding-right: 18px; margin-right: 18px; } .sg-books { gap: 12px; } }
+.sg-label { position: sticky; left: 0; align-self: flex-start; }

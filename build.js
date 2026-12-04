@@ -416,7 +416,7 @@ ${desk.length ? `
 ${shelf.length ? `<section class="shelf reveal">
   <div class="section-label"><span>Bookshelf</span></div>
   <div class="shelf-body">
-  ${shelf.map((sh, si) => `<div class="shelf-row"><h3>${esc(sh.title)}</h3><div class="shelf-books">${sh.books.map((bk, bi) => `<a class="shelf-book sb-${(si * 3 + bi) % 6}" href="${esc(bk.href)}" target="_blank" rel="noopener" title="Buy ${esc(smartText(bk.title))} on Amazon"><span class="sb-title">${esc(smartText(bk.title))}</span><span class="sb-author">${esc(bk.author)}</span><img class="sb-cover" src="${bk.cover ? esc(bk.cover) : `https://images-na.ssl-images-amazon.com/images/P/${isbn10(bk.isbn)}.01.L.jpg`}" data-alt-src="https://covers.openlibrary.org/b/isbn/${bk.isbn}-L.jpg?default=false" alt="Cover of ${esc(smartText(bk.title))}" loading="lazy"></a>`).join('')}</div></div>`).join('\n  ')}
+  <div class="shelf-row shelf-one"><div class="shelf-books">${shelf.map((sh, si) => `<div class="shelf-group"><p class="sg-label">${esc(sh.title)}</p><div class="sg-books">${sh.books.map((bk, bi) => `<a class="shelf-book sb-${(si * 3 + bi) % 6}" href="${esc(bk.href)}" target="_blank" rel="noopener" title="Buy ${esc(smartText(bk.title))} on Amazon"><span class="sb-title">${esc(smartText(bk.title))}</span><span class="sb-author">${esc(bk.author)}</span><img class="sb-cover" src="${bk.cover ? esc(bk.cover) : `https://images-na.ssl-images-amazon.com/images/P/${isbn10(bk.isbn)}.01.L.jpg`}" data-alt-src="https://covers.openlibrary.org/b/isbn/${bk.isbn}-L.jpg?default=false" alt="Cover of ${esc(smartText(bk.title))}" loading="lazy"></a>`).join('')}</div></div>`).join('')}</div></div>
   </div>
 </section>
 ` : ''}
