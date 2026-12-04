@@ -9,4 +9,4 @@
 - [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13906448)
 - [ORCID](https://orcid.org/0000-0002-6412-0867)
 - [GitHub](https://github.com/tannvi-researcher)
-- [Instagram](https://www.instagram.com/tannvi_researcher/)
+- [Instagram](https://www.instagram.com/tannvi_law/)
