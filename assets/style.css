@@ -1198,3 +1198,5 @@ html { overflow-x: hidden; }
 .sg-books { display: flex; gap: 16px; }
 @media (max-width: 640px) { .shelf-group { padding-right: 18px; margin-right: 18px; } .sg-books { gap: 12px; } }
 .sg-label { position: sticky; left: 0; align-self: flex-start; }
+/* CV: breathing room before a bold sub-label that follows a list */
+.cv-page .profile-body ul + p { margin-top: 26px !important; }
