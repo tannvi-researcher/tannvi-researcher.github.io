@@ -384,10 +384,10 @@ ${cityFig('bangalore', 'city-blr', link)}
   <div class="about-lead reveal">${lead}</div>
 </section>
 
-<section class="story reveal">
+${sections['How I got here'] ? `<section class="story reveal">
   <div class="section-label"><span>How I got here</span></div>
-  <div class="story-body">${sections['How I got here'] || ''}</div>
-</section>
+  <div class="story-body">${sections['How I got here']}</div>
+</section>` : ''}
 
 <section class="now reveal">
   <div class="section-label"><span>Now</span></div>
