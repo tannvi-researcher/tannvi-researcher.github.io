@@ -1212,3 +1212,5 @@ html { overflow-x: hidden; }
 :is(.scratch, .opinions-page) .page-head > *, .scratch .controls > * { margin-left: 0; }
 .scratch .controls, .scratch .sky-wrap { max-width: 1180px; padding-left: var(--gut); padding-right: var(--gut); }
 .lists-page .page-head + section { margin-top: 28px; }
+/* no small labels above page titles */
+.page-head .kicker { display: none !important; }
