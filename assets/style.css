@@ -1200,3 +1200,14 @@ html { overflow-x: hidden; }
 .sg-label { position: sticky; left: 0; align-self: flex-start; }
 /* CV: breathing room before a bold sub-label that follows a list */
 .cv-page .profile-body ul + p { margin-top: 26px !important; }
+
+/* ---------- Scratch, Soapbox, Lists, Print & Stage: same compact, full-width frame as the CV (Dec 2026) ---------- */
+:is(.scratch, .opinions-page, .lists-page, .books-page) .page-head { padding: clamp(96px, 10vw, 120px) var(--gut) 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+:is(.scratch, .opinions-page, .lists-page, .books-page) .page-head .kicker { flex-basis: 100%; margin: 0; }
+:is(.scratch, .opinions-page, .lists-page, .books-page) .page-head h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; margin: 0; }
+:is(.scratch, .opinions-page) main > section { max-width: 1180px; }
+:is(.scratch, .opinions-page, .lists-page, .books-page) :is(.city, .pm, .grain, .hero-map) { display: none; }
+:is(.scratch, .opinions-page) .page-head + section { margin-top: 20px; }
+:is(.scratch, .opinions-page) .page-head, :is(.scratch, .opinions-page) main > section > * { max-width: 1180px; }
+:is(.scratch, .opinions-page) .page-head > *, .scratch .controls > * { margin-left: 0; }
+.scratch .controls, .scratch .sky-wrap { max-width: 1180px; padding-left: var(--gut); padding-right: var(--gut); }
