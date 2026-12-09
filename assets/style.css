@@ -1214,3 +1214,4 @@ html { overflow-x: hidden; }
 .lists-page .page-head + section { margin-top: 28px; }
 /* no small labels above page titles */
 .page-head .kicker { display: none !important; }
+.list-head .kicker { display: block !important; } /* keeps the "bucket lists" back-link on the two list pages */
