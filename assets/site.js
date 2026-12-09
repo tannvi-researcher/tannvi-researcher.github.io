@@ -423,3 +423,71 @@
   if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   document.querySelectorAll('svg.orbit').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
 })();
+
+// ---------- motion: titles, staggered entrances, tilt, count-ups (Dec 2026) ----------
+(function () {
+  var b = document.body;
+  var pages = ['scratch', 'opinions-page', 'lists-page', 'books-page', 'list-page'];
+  var on = pages.some(function (c) { return b.classList.contains(c); }) || !!document.querySelector('.list-head');
+  if (!on) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.classList.add('mo');
+
+  // 1. page title: letters rise in one by one
+  var h1 = document.querySelector('.page-head h1');
+  if (h1 && !still) {
+    var txt = h1.textContent, i = 0;
+    h1.setAttribute('aria-label', txt);
+    h1.innerHTML = txt.split('').map(function (ch) {
+      if (ch === ' ') return '<span class="mo-l mo-sp" aria-hidden="true"> </span>';
+      return '<span class="mo-l" aria-hidden="true" style="--i:' + (i++) + '">' + ch.replace('&', '&amp;') + '</span>';
+    }).join('');
+  }
+
+  // 2. a soft mood glow behind the page that drifts slowly
+  if (!document.querySelector('.aura')) {
+    var a = document.createElement('div'); a.className = 'aura mo-aura'; a.setAttribute('aria-hidden', 'true');
+    a.innerHTML = '<i></i><i></i><i></i><i></i>'; b.insertBefore(a, b.firstChild);
+  }
+
+  // 3. things arrive in a quick stagger as they scroll into view
+  var groups = [
+    ['.chip', null], ['.shelf', '.spine'], ['.op-tiles', '.op-tile'], ['.list-cards', '.list-card'],
+    ['.books', '.book'], ['.stage, .stages, section.stage', 'article, figure, .gig, li']
+  ];
+  var items = [];
+  groups.forEach(function (g) {
+    if (!g[1]) { document.querySelectorAll(g[0]).forEach(function (el, k) { el.classList.add('mo-in'); el.style.setProperty('--d', (k * 45) + 'ms'); items.push(el); }); return; }
+    document.querySelectorAll(g[0]).forEach(function (wrap) {
+      wrap.querySelectorAll(g[1]).forEach(function (el, k) { if (el.closest('.topbar, .footer')) return; el.classList.add('mo-in'); el.style.setProperty('--d', Math.min(k * 60, 900) + 'ms'); items.push(el); });
+    });
+  });
+  if (still || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('mo-on'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('mo-on'); io.unobserve(e.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // 4. cards tilt toward the cursor, with a light that follows it
+  if (!still && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.op-tile, .list-card').forEach(function (c) {
+      c.classList.add('mo-tilt');
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+        c.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      c.addEventListener('mouseleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
+
+  // 5. bucket-list numbers count up as their rings fill
+  document.querySelectorAll('.ring-label strong').forEach(function (s) {
+    var end = parseInt(s.textContent, 10); if (isNaN(end) || still) return;
+    s.textContent = '0';
+    var go = function () { var t0 = null; var step = function (t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1600); s.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); o.disconnect(); } }); o.observe(s); } else go();
+  });
+})();

@@ -1173,9 +1173,9 @@ html { overflow-x: hidden; }
 /* a dot that drifts along the space between sections */
 .home main .home-sections > section.home-sec + section.home-sec { position: relative; }
 .home main .home-sections > section.home-sec + section.home-sec::before { content: ""; position: absolute; left: 0; right: 0; top: -40px; height: 1px; background: repeating-linear-gradient(90deg, rgba(138, 31, 49, .28) 0 2px, transparent 2px 7px); }
-.home main .home-sections > section.home-sec + section.home-sec::after { content: ""; position: absolute; top: -43px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #8a1f31; opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
+.home main .home-sections > section.home-sec + section.home-sec::after { content: ""; position: absolute; top: -43px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: #8a1f31; opacity: .55; animation: dot-drift 22s ease-in-out infinite alternate; }
 .home main .home-sections > section.home-sec:nth-child(odd)::after { animation-duration: 28s; animation-direction: alternate-reverse; }
-@keyframes drift { from { left: 0; } to { left: calc(100% - 7px); } }
+@keyframes dot-drift { from { left: 0; } to { left: calc(100% - 7px); } }
 @media (max-width: 760px) {
   .home .home-sections .now { min-height: 0; }
   .orbit { position: relative; display: block; right: auto; top: auto; width: 200px; height: 200px; margin: 6px auto 0; }
@@ -1215,3 +1215,56 @@ html { overflow-x: hidden; }
 /* no small labels above page titles */
 .page-head .kicker { display: none !important; }
 .list-head .kicker { display: block !important; } /* keeps the "bucket lists" back-link on the two list pages */
+
+/* ---------- motion for Scratch, Soapbox, Lists, Print & Stage (Dec 2026) ---------- */
+/* title letters */
+.mo .page-head h1 .mo-l { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(4deg); filter: blur(6px); animation: mo-letter .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(120ms + var(--i, 0) * 45ms); }
+.mo .page-head h1 .mo-sp { width: .28em; }
+@keyframes mo-letter { to { opacity: 1; transform: none; filter: none; } }
+/* drifting mood glow */
+.mo-aura { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.mo-aura i { position: absolute; width: min(42vw, 560px); aspect-ratio: 1; border-radius: 50%; filter: blur(90px); opacity: .14; animation: mo-float 22s ease-in-out infinite alternate; }
+.mo-aura i:nth-child(1) { background: #b23a55; right: -6%; top: 6%; }
+.mo-aura i:nth-child(2) { background: #e0b13c; left: 18%; top: 48%; opacity: .1; animation-duration: 27s; animation-delay: -7s; }
+.mo-aura i:nth-child(3) { background: #7b4fa8; left: -8%; top: 12%; animation-duration: 31s; animation-delay: -12s; opacity: .1; }
+.mo-aura i:nth-child(4) { background: #d0492f; right: 20%; bottom: -10%; animation-duration: 25s; animation-delay: -4s; opacity: .09; }
+@keyframes mo-float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6vw, -4vh) scale(1.15); } 100% { transform: translate(-4vw, 5vh) scale(.95); } }
+/* staggered arrivals */
+.mo .mo-in { opacity: 0; transform: translateY(22px) scale(.98); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
+.mo .spine.mo-in { transform: translateX(-28px); }
+.mo .book.mo-in { transform: translateY(40px) rotate(-2deg); }
+.mo .mo-in.mo-on { opacity: 1; transform: none; }
+/* after arriving, hover effects take over without the delay */
+.mo .mo-in.mo-on:hover { transition-delay: 0ms; }
+/* Scratch: spines glow in their own colour when pulled */
+.mo .spine.mo-on:hover, .mo .spine.mo-on:focus-visible { transform: translateX(12px) rotate(-.6deg); box-shadow: 0 10px 30px -10px var(--bg2, var(--bg)), inset 3px 0 4px rgba(255, 255, 255, .1); }
+.mo .shelf-year { position: relative; }
+.mo .shelf-year::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 0; background: var(--rose); animation: mo-line 1.2s .4s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes mo-line { to { width: 64px; } }
+/* Soapbox + Lists: tilt and follow-light */
+.mo-tilt { transform-style: preserve-3d; will-change: transform; }
+.mo .mo-tilt.mo-on { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .3s, opacity .7s; }
+.mo .mo-tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 214, .22), transparent 45%); }
+.mo .mo-tilt:hover::after { opacity: 1; }
+.mo .op-tile img { animation: mo-bob 7s ease-in-out infinite; }
+.mo .op-tile:nth-child(2n) img { animation-duration: 8.5s; animation-delay: -3s; }
+@keyframes mo-bob { 50% { transform: translateY(-8px); } }
+.mo .op-tile:hover img { animation-play-state: paused; }
+/* Lists: rings breathe once full */
+.mo .ring.in svg { animation: mo-breathe 4s 2s ease-in-out infinite; }
+@keyframes mo-breathe { 50% { filter: drop-shadow(0 0 10px rgba(224, 112, 72, .55)); } }
+/* Print & Stage: covers float, stage photos slowly zoom */
+.mo .book.mo-on .book-3d { animation: mo-bob 8s ease-in-out infinite; }
+.mo .book:nth-child(2) .book-3d { animation-delay: -2.5s; }
+.mo .book:nth-child(3) .book-3d { animation-delay: -5s; }
+.mo .book:hover .book-3d { animation-play-state: paused; }
+.books-page main img:not(.book-3d img):not(.pm) { animation: mo-zoom 18s ease-in-out infinite alternate; }
+@keyframes mo-zoom { to { transform: scale(1.06); } }
+/* filter chips: springy press */
+.mo .chip { transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), background .2s, color .2s, opacity .6s; }
+.mo .chip:hover { transform: translateY(-2px); }
+.mo .chip:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  .mo .page-head h1 .mo-l, .mo-aura i, .mo .op-tile img, .mo .book .book-3d, .books-page main img, .mo .ring svg, .mo .shelf-year::after { animation: none !important; opacity: 1; filter: none; transform: none; }
+  .mo .shelf-year::after { width: 64px; }
+}
