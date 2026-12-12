@@ -245,10 +245,84 @@
     var h0 = location.hash.replace('#', '');
     if (h0) { var pre = chips.filter(function (c) { return c.getAttribute('data-filter') === h0; })[0]; if (pre) pre.click(); }
     var sr = $('[data-surprise]');
-    if (sr) sr.addEventListener('click', function () {
-      var vis = $$('.slot:not(.is-hidden) .spine', cardsWrap); if (!vis.length) vis = $$('.spine', cardsWrap);
-      vis[(Math.random() * vis.length) | 0].click();
-    });
+    var vinyl = $('[data-vinyl]'), vdEl = $('#vinyl-data');
+    if (sr && vinyl && vdEl) {
+      var VD = JSON.parse(vdEl.textContent), ring = $('[data-ring]'), orbit = $('[data-orbit]'), platter = $('[data-platter]'), plabel = $('[data-plabel]'), vinfo = $('[data-vinfo]');
+      var recs = [], theta = 0, raf = 0, picked = -1, lastQ = '';
+      var KIND = { poem: 'poem', prose: 'prose', story: 'story', soapbox: 'soapbox' };
+      function clip(t) { if (t.length <= 130) return t; return t.slice(0, 130).replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '') + '\u2026'; }
+      function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+      function labelBg(r) {
+        if (r.i) return 'center/cover no-repeat url("' + r.i + '")';
+        var ms = moodsOf(r.m).map(function (x) { return MOOD[x] || MOOD.maroon; });
+        return ms.length > 1 ? 'conic-gradient(from 30deg,' + ms.concat(ms[0]).join(',') + ')' : 'radial-gradient(circle at 35% 30%,' + ms[0] + ',color-mix(in srgb,' + ms[0] + ' 55%,#1a0d10))';
+      }
+      function find(q) {
+        var terms = q.toLowerCase().split(/\s+/).filter(Boolean), hits = [];
+        if (!terms.length) return { list: shuffle(VD).slice(0, 10), exact: true };
+        VD.forEach(function (r) {
+          var sc = 0, tl = r.t.toLowerCase(), v = ' ' + r.v;
+          terms.forEach(function (w) { if (tl.indexOf(w) > -1) sc += 3; else if (v.indexOf(' ' + w) > -1) sc += 1; else sc -= 99; });
+          if (sc > 0) hits.push({ r: r, s: sc + Math.random() });
+        });
+        hits.sort(function (a, b) { return b.s - a.s; });
+        if (!hits.length) return { list: shuffle(VD).slice(0, 10), exact: false };
+        return { list: hits.slice(0, 12).map(function (h) { return h.r; }), exact: true };
+      }
+      function layoutRing() {
+        var W = ring.offsetWidth, n = recs.length, R = W / 2 - W * 0.085;
+        $$('.rec', orbit).forEach(function (el, i) {
+          var a = i * 360 / n - 90;
+          el.style.transform = 'rotate(' + a + 'deg) translateX(' + R + 'px) rotate(' + (-a) + 'deg)';
+        });
+        orbit.style.transform = 'rotate(' + theta + 'deg)';
+        $$('.rec-in', orbit).forEach(function (el) { el.style.transform = 'rotate(' + (-theta) + 'deg)'; });
+      }
+      function setTheta(t) { theta = t; orbit.style.transform = 'rotate(' + t + 'deg)'; $$('.rec-in', orbit).forEach(function (el) { el.style.transform = 'rotate(' + (-t) + 'deg)'; }); }
+      function show(k) {
+        picked = k; var r = recs[k];
+        $$('.rec', orbit).forEach(function (el, i) { el.classList.toggle('on', i === k); });
+        plabel.style.background = labelBg(r);
+        plabel.innerHTML = r.i ? '' : '<span>' + esc(r.t) + '</span>';
+        platter.classList.add('playing');
+        var y = r.d.slice(0, 4);
+        vinfo.innerHTML = '<p class="v-kicker">' + (lastQ ? recs.length + ' record' + (recs.length > 1 ? 's' : '') + ' for \u201c' + esc(lastQ) + '\u201d' : 'a random spin') + '</p>' +
+          '<p class="v-kind">' + KIND[r.k] + ' \u00b7 ' + y + '</p><h2>' + esc(r.t) + '</h2>' + (r.l ? '<p class="v-line">' + esc(clip(r.l)) + '</p>' : '') +
+          '<p class="v-actions"><a class="btn btn-solid" href="' + r.u + '">read it \u2192</a> <button class="btn" type="button" data-respin>spin again</button> <button class="btn btn-ghost" type="button" data-vclose>close</button></p>' +
+          '<p class="v-hint">or tap any record on the ring</p>';
+        vinfo.querySelector('[data-respin]').addEventListener('click', function () { spin(lastQ); });
+        vinfo.querySelector('[data-vclose]').addEventListener('click', function () { cancelAnimationFrame(raf); vinyl.hidden = true; });
+      }
+      function spin(q) {
+        cancelAnimationFrame(raf); lastQ = q;
+        var res = find(q); recs = res.list;
+        if (!res.exact) lastQ = '';
+        orbit.innerHTML = recs.map(function (r, i) {
+          return '<button class="rec" type="button" data-i="' + i + '" title="' + esc(r.t) + '" aria-label="' + esc(r.t) + '"><span class="rec-in"><span class="rec-disc"></span><span class="rec-label" style="background:' + labelBg(r).replace(/"/g, '&quot;') + '"></span></span></button>';
+        }).join('');
+        $$('.rec', orbit).forEach(function (b) { b.addEventListener('click', function () { cancelAnimationFrame(raf); show(+b.getAttribute('data-i')); if (!reduce) drift(); }); });
+        vinyl.hidden = false; platter.classList.remove('playing'); plabel.innerHTML = ''; plabel.style.background = '';
+        vinfo.innerHTML = '<p class="v-kicker">' + (res.exact ? (q ? 'spinning \u201c' + esc(q) + '\u201d\u2026' : 'spinning\u2026') : 'nothing with \u201c' + esc(q) + '\u201d, so here\u2019s a random spin') + '</p>';
+        layoutRing();
+        vinyl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        var k = (Math.random() * recs.length) | 0, n = recs.length;
+        var start = theta % 360, end = -k * 360 / n + 360 * 3;
+        if (reduce) { setTheta(end); show(k); return; }
+        var t0 = performance.now(), dur = 2600;
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          setTheta(start + (end - start) * e);
+          if (p < 1) raf = requestAnimationFrame(step); else { show(k); drift(); }
+        })(t0);
+      }
+      function drift() {
+        var last = performance.now();
+        (function d(now) { setTheta(theta + (now - last) * 0.004); last = now; raf = requestAnimationFrame(d); })(last);
+      }
+      sr.addEventListener('click', function () { spin(search ? search.value.trim() : ''); });
+      if (search) search.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); spin(search.value.trim()); } });
+      window.addEventListener('resize', function () { if (!vinyl.hidden) layoutRing(); });
+    }
   }
 
   // ---------- piece page ----------

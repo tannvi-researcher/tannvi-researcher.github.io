@@ -95,6 +95,10 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 function niceDate(iso) { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; }
 
 // ---------- content ----------
+function vocab(md) {
+  const t = md.replace(/\]\([^)]*\)/g, ' ').replace(/<[^>]+>/g, ' ').replace(/https?:\S+/g, ' ').toLowerCase().replace(/[’']/g, '').match(/[a-z\u0900-\u097f]{3,}/g) || [];
+  return [...new Set(t)].join(' ');
+}
 const pieces = fs.readdirSync(path.join(ROOT, 'content/pieces'))
   .filter(f => f.endsWith('.md'))
   .map(f => {
@@ -116,7 +120,7 @@ const pieces = fs.readdirSync(path.join(ROOT, 'content/pieces'))
       title: data.title, date, slug, collections, mood, moods, html, words, lines,
       form: collections.includes('Poetry') ? 'poem' : collections.includes('Story') ? 'story' : 'prose',
       style: data.style || '', warning: data.warning || '',
-      firstLine: firstLine.slice(0, 140),
+      firstLine: firstLine.slice(0, 140), vocab: vocab(body),
       url: `${y}/${mo}/${d}/${slug}/`,
       oldUrl: data.old_url || '',
     };
@@ -219,7 +223,7 @@ const articles = (fs.existsSync(articlesDir) ? fs.readdirSync(articlesDir) : [])
     const { data, body } = frontMatter(read('content/articles/' + f));
     const slug = data.slug || f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
     const words = body.split(/\s+/).filter(w => /\w/.test(w)).length;
-    return { title: data.title, date: String(data.date), subtitle: data.subtitle || '', published: data.published || '', link: data.link || '', image: data.image || '', draft: data.draft === 'true', slug, words, html: marked.parse(body), url: `soapbox/${slug}/` };
+    return { title: data.title, date: String(data.date), subtitle: data.subtitle || '', published: data.published || '', link: data.link || '', image: data.image || '', draft: data.draft === 'true', slug, words, vocab: vocab(body), html: marked.parse(body), url: `soapbox/${slug}/` };
   })
   .filter(a => a.title && a.date && (!a.draft || process.env.DRAFTS === '1'))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -337,6 +341,13 @@ function shelves(link) {
   </div>
 </div>`;
   }).join('\n');
+}
+function vinylData(link) {
+  const lead = a => { const m = a.html.replace(/<[^>]+>/g, '').split('\n').find(x => x.trim().length > 40) || ''; return m.trim().replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); };
+  return JSON.stringify([
+    ...pieces.map(p => ({ t: smartText(p.title), d: p.date, k: p.form, m: p.mood, l: smartText(p.firstLine), u: link(p.url), v: p.vocab })),
+    ...articles.map(a => ({ t: a.title, d: a.date, k: 'soapbox', i: a.image ? link(a.image) : '', l: smartText(lead(a)), u: link(a.url), v: a.vocab })),
+  ]).replace(/</g, '\\u003c');
 }
 function piecesData(link) {
   return JSON.stringify(pieces.map(p => ({ t: smartText(p.title), d: p.date, s: p.slug, c: p.collections, m: p.mood, f: p.form, l: smartText(p.firstLine), w: p.words, u: link(p.url) }))).replace(/</g, '\\u003c');
@@ -480,8 +491,18 @@ function scratchPage(depth) {
     ${count('maroon') ? `<button class="chip chip-maroon" aria-pressed="false" data-filter="maroon"><i></i>Maroon <span>${count('maroon')}</span></button>` : ''}
   </div>
   <div class="controls-right">
-    <label class="search"><span class="sr-only">Search</span><input type="search" id="scratch-search" placeholder="search a word…" data-search></label>
+    <label class="search"><span class="sr-only">Search</span><input type="search" id="scratch-search" placeholder="try a word: love, rain, home…" data-search></label>
     <button class="btn btn-solid" type="button" data-surprise>surprise me</button>
+  </div>
+</section>
+
+<section class="vinyl" data-vinyl hidden aria-live="polite">
+  <div class="vinyl-deck">
+    <div class="vinyl-ring" data-ring>
+      <div class="vinyl-orbit" data-orbit></div>
+      <div class="platter" data-platter><div class="platter-disc"><div class="platter-label" data-plabel></div></div><span class="tonearm" aria-hidden="true"></span></div>
+    </div>
+    <div class="vinyl-info" data-vinfo></div>
   </div>
 </section>
 
@@ -505,7 +526,8 @@ function scratchPage(depth) {
   </div>
 </section>
 </main>
-<script type="application/json" id="pieces-data">${piecesData(link)}</script>`
+<script type="application/json" id="pieces-data">${piecesData(link)}</script>
+<script type="application/json" id="vinyl-data">${vinylData(link)}</script>`
   });
 }
 write('scratch/index.html', scratchPage(1));
