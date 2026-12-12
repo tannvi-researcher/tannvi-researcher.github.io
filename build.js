@@ -656,13 +656,26 @@ lists.forEach((l, idx) => {
 {
   const depth = 1;
   const link = makeLinker(depth);
+  const teaser = a => { const m = a.html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').split('\n').find(x => x.trim().length > 40) || ''; const t = (a.subtitle || m).trim(); return t.length > 150 ? t.slice(0, 150).replace(/\s+\S*$/, '').replace(/[.,;:!?]+$/, '') + '…' : t; };
+  const mins = a => Math.max(1, Math.round(a.words / 200));
+  const [lead, ...rest] = articles;
   const list = articles.length
-    ? `<div class="op-tiles">
-  ${articles.map(a => `<a class="op-tile" href="${link(a.url)}">
-    ${a.image ? `<img src="${link(a.image)}" alt="" loading="lazy">` : '<span class="op-tile-blank"></span>'}
-    <span class="op-tile-date">${esc(niceDate(a.date))}<span class="op-min"> · ${Math.max(1, Math.round(a.words / 200))} min</span></span>
-    <span class="op-tile-title">${esc(a.title)}</span>
-  </a>`).join('\n  ')}
+    ? `<div class="op-mag">
+  <a class="op-lead" href="${link(lead.url)}">
+    <span class="op-lead-img">${lead.image ? `<img src="${link(lead.image)}" alt="" loading="lazy">` : '<span class="op-tile-blank"></span>'}</span>
+    <span class="op-lead-text">
+      <span class="op-meta"><span class="op-new">latest</span> ${esc(niceDate(lead.date))} · ${mins(lead)} min</span>
+      <span class="op-lead-title">${esc(lead.title)}</span>
+      <span class="op-lead-teaser">${esc(smartText(teaser(lead)))}</span>
+      <span class="op-lead-go">read it →</span>
+    </span>
+  </a>
+  ${rest.length ? `<ol class="op-rows">
+  ${rest.map(a => `<li><a class="op-row" href="${link(a.url)}">
+    <span class="op-row-img">${a.image ? `<img src="${link(a.image)}" alt="" loading="lazy">` : '<span class="op-tile-blank"></span>'}</span>
+    <span class="op-row-text"><span class="op-row-title">${esc(a.title)}</span><span class="op-meta">${esc(niceDate(a.date))} · ${mins(a)} min</span></span>
+  </a></li>`).join('\n  ')}
+  </ol>` : ''}
 </div>`
     : `<p class="op-empty">Coming soon.</p>`;
   const body = `
