@@ -214,8 +214,17 @@
         g.classList.toggle('dim', !ok);
       });
       if (empty) empty.hidden = shown > 0;
+      cardsWrap.classList.toggle('filtering', filter !== 'all' || !!query);
       closeBook();
     }
+    // on phones, fold all but the two newest years
+    var small = window.matchMedia('(max-width: 760px)');
+    $$('.shelf', cardsWrap).forEach(function (sh, i) {
+      var b = $('.shelf-year', sh);
+      function setF(f) { sh.classList.toggle('folded', f); b.setAttribute('aria-expanded', f ? 'false' : 'true'); }
+      if (small.matches && i > 1) setF(true);
+      b.addEventListener('click', function () { if (small.matches) { setF(!sh.classList.contains('folded')); if (pulled && pulled.closest('.shelf') === sh) closeBook(); } });
+    });
     // click a spine: pull it out and show its cover above the shelf
     $$('.spine', cardsWrap).forEach(function (sp) {
       sp.addEventListener('click', function (e) {

@@ -321,7 +321,8 @@ function spine(p, link, maxW, maxL) {
   const bg2 = SHADES[p.moods[p.moods.length - 1]][k][0];
   const hv = Math.sqrt(p.words / maxW).toFixed(3), wv = Math.sqrt(p.lines / maxL).toFixed(3);
   const d = niceDate(p.date);
-  return `<div class="slot" data-collections="${p.collections.join(' ').toLowerCase()} ${p.form}" data-title="${esc(p.title.toLowerCase())} ${esc(p.firstLine.toLowerCase())}">
+  const lean = hashStr(p.slug + 'lean') % 9 === 0 ? ' lean' : '';
+  return `<div class="slot${lean}" data-collections="${p.collections.join(' ').toLowerCase()} ${p.form}" data-title="${esc(p.title.toLowerCase())} ${esc(p.firstLine.toLowerCase())}">
     <a class="spine${p.moods.length > 1 ? ' spine-mix' : ''}" href="${link(p.url)}" style="--h:${hv};--w:${wv};--bg:${bg};--bg2:${bg2};--fg:${fg}" data-t="${esc(p.title)}" data-d="${d}" data-f="${p.form}" data-m="${p.mood}" data-y="${p.date.slice(0, 4)}" aria-label="${esc(p.title)}, ${d}">
       <span class="spine-mark">${p.form === 'poem' ? '❦' : p.form === 'story' ? '§' : '¶'}</span>
       <span class="spine-title">${esc(p.title)}</span>
@@ -335,7 +336,7 @@ function shelves(link) {
   return years.map(y => {
     const items = pieces.filter(p => p.date.startsWith(y));
     return `<div class="shelf" data-year="${y}">
-  <p class="shelf-year">${y}<span>${items.length} ${items.length === 1 ? 'piece' : 'pieces'}</span></p>
+  <button class="shelf-year" type="button" aria-expanded="true">${y}<span>${items.length} ${items.length === 1 ? 'piece' : 'pieces'}</span><i aria-hidden="true"></i></button>
   <div class="row">
   ${items.map(p => spine(p, link, maxW, maxL)).join('\n  ')}
   </div>
